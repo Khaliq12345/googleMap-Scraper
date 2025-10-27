@@ -46,12 +46,15 @@ def load_page():
         for idx, row in df[current_idx:].iterrows():
             address = row["D. FULL_ADDRESS"]
             print(f"Address - {address} | {idx}")
-            page.locator('input[id="searchboxinput"]').first.fill(address)
-            page.get_by_role("button", name="Rechercher").click()
+            try:
+                page.locator('input[id="searchboxinput"]').first.fill(address)
+            except Exception as _:
+                page.locator('input[class="searchboxinput"]').first.fill(address)
+            page.locator('button[id="searchbox-searchbutton"]').click()
             if is_new:
                 page.wait_for_timeout(5000)
             else:
-                page.wait_for_timeout(2000)
+                page.wait_for_timeout(5000)
             full_address_node = page.locator(
                 """div[data-tooltip="Copier l'adresse"]"""
             ).first

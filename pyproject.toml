@@ -5,6 +5,9 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "address-parser>=1.0.0",
+    "mm-address-parser>=0.1.4",
     "pandas>=2.3.3",
     "playwright>=1.55.0",
+    "usaddress>=0.5.16",
 ]
