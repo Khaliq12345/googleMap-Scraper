@@ -4,7 +4,7 @@ import os
 
 
 # ======================================================
-# 📁 Sauvegarde des résultats
+# Sauvegarde des résultats
 # ======================================================
 def save_to_csv(input_data: dict):
     df = pd.DataFrame(input_data, index=[0])
@@ -12,11 +12,11 @@ def save_to_csv(input_data: dict):
         df.to_csv("outputs_null.csv", index=False, mode="a", header=False)
     else:
         df.to_csv("outputs_null.csv", index=False)
-    print(f"💾 Sauvegardé : {input_data}")
+    print(f" Sauvegardé : {input_data}")
 
 
 # ======================================================
-# 💾 Sauvegarde / lecture de la progression
+#  Sauvegarde / lecture de la progression
 # ======================================================
 def save_index(index_number: int) -> None:
     with open("progress.txt", "w") as f:
@@ -32,16 +32,16 @@ def get_index() -> int:
 
 
 # ======================================================
-# 🚀 Fonction principale
+#  Fonction principale
 # ======================================================
 def load_page():
-    print("🟢 Démarrage du scraper (adresse uniquement, XXXVIDEXXX si non trouvée)")
+    print(" Démarrage du scraper (adresse uniquement, XXXVIDEXXX si non trouvée)")
 
     # Lire les adresses depuis le CSV
     df = pd.read_csv("input_null.csv")
     data = df["original_address"].tolist()
     total = len(data)
-    print(f"📂 Fichier chargé : {total} adresses détectées")
+    print(f" Fichier chargé : {total} adresses détectées")
 
     # Reprendre la progression
     current_idx = get_index()
@@ -51,15 +51,15 @@ def load_page():
         browser = p.chromium.launch(headless=False, slow_mo=300)
         page = browser.new_page()
 
-        print("🌍 Ouverture de Google Maps...")
+        print(" Ouverture de Google Maps...")
         page.goto("https://www.google.com/maps", timeout=60000)
-        print(f"✅ Google Maps ouvert : {page.title()}")
+        print(f" Google Maps ouvert : {page.title()}")
 
         error_count = 0
 
         for idx, address in enumerate(data[current_idx:], start=current_idx):
             print("\n" + "=" * 60)
-            print(f"📍 [{idx + 1}/{total}] Recherche de : {address}")
+            print(f" [{idx + 1}/{total}] Recherche de : {address}")
             print("=" * 60)
 
             try:
@@ -83,7 +83,7 @@ def load_page():
                 error_count += 1
                 if error_count >= 3:
                     print(
-                        "🔄 Trop d’erreurs consécutives → rechargement de Google Maps..."
+                        " Trop d’erreurs consécutives → rechargement de Google Maps..."
                     )
                     try:
                         page.goto("https://www.google.com/maps", timeout=60000)
@@ -125,7 +125,7 @@ def load_page():
                 try:
                     if node.is_visible(timeout=2000):
                         full_address = node.text_content().strip()
-                        print(f"✅ Adresse trouvée via {selector}: {full_address}")
+                        print(f" Adresse trouvée via {selector}: {full_address}")
                         break
                 except Exception:
                     continue
@@ -146,7 +146,7 @@ def load_page():
             save_index(idx + 1)
             page.wait_for_timeout(2500)
 
-        print("\n🎉 Scraping terminé avec succès !")
+        print("\n Scraping terminé avec succès !")
         browser.close()
 
 
